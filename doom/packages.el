@@ -59,3 +59,7 @@
 
 ;; Better debugging
 (package! dape)
+
+;; Keep the local shift-number package reachable when Codeberg is unavailable.
+(package! shift-number
+  :recipe (:host github :repo "emacsmirror/shift-number"))
