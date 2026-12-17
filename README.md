@@ -105,3 +105,32 @@ Use `M-x forge-create-issue` or `M-x forge-create-pullreq` to start a new one.
 
 Press `C-h b` to list bindings for the current buffer. Press `C-h k`
 and then a key sequence to see which command it runs.
+
+## Go and Rust
+
+Install Go, then install the Go language server and Delve:
+
+```sh
+go install golang.org/x/tools/gopls@latest
+go install github.com/go-delve/delve/cmd/dlv@latest
+rustup component add rust-src rust-analyzer rustfmt clippy
+doom sync --env
+```
+
+Include your Go bin directory (`GOBIN` or `$(go env GOPATH)/bin`) and
+`~/.cargo/bin` on PATH before syncing. Open Go files in a project with a
+`go.mod` or `go.work`, and Rust files in a Cargo project. Doom starts
+`gopls` or `rust-analyzer` automatically. Go uses `gofmt` on save.
+Rust uses `rust-analyzer` to format with the project's edition when attached
+and runs Clippy for diagnostics. The LSP shortcuts above work in both languages.
+
+| Action | Go | Rust |
+| --- | --- | --- |
+| Run | `SPC m b r` | `SPC m b r` |
+| Build | `SPC m b b` | `SPC m b b` |
+| Run all tests | `SPC m t a` | `SPC m t a` |
+| Run test at point | `SPC m t s` | `SPC m t t` |
+| Debug | `M-x dape`, select `dlv` | Run `cargo build`, then use `M-x dape` with `rust-gdb :program "target/debug/your-binary"` |
+
+The Rust debugger requires GDB 14.1+ with DAP support. Set a breakpoint with
+`M-x dape-breakpoint-toggle` before starting a session.
