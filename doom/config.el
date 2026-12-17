@@ -1,6 +1,7 @@
 ;;; $DOOMDIR/config.el -*- lexical-binding: t; -*-
 
 (setq doom-theme 'doom-tokyo-night
+      doom-font (font-spec :family "Cascadia Mono NF" :size 14)
       display-line-numbers-type t
       org-directory "~/org/")
 
